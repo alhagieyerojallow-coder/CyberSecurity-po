@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentest Toolkit</title>
+    <link rel="stylesheet" href="toolkit.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    
+    <div class="container">
+        <div class="header">
+            <h1>PENTEST TOOLKIT</h1>
+            <p>Authorized Penetration Testing Platform | v1.0</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="recon">Recon</button>
+            <button class="tab-btn" data-tab="exploits">Exploits</button>
+            <button class="tab-btn" data-tab="payloads">Payloads</button>
+            <button class="tab-btn" data-tab="terminal">Terminal</button>
+        </div>
+
+        <div id="recon" class="tab-content active">
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-title">Port Scanner</div>
+                    <div class="input-group">
+                        <label>Target Host/IP:</label>
+                        <input type="text" id="scan-target" placeholder="192.168.1.1 or example.com" value="scanme.nmap.org">
+                    </div>
+                    <div class="input-group">
+                        <label>Ports (comma separated):</label>
+                        <input type="text" id="scan-ports" placeholder="80,443,22,21,3389" value="80,443,22,21,3389">
+                    </div>
+                    <button class="btn" onclick="runPortScan()">Start Nmap Scan</button>
+                    <div class="scan-progress" id="scan-progress" style="display: none;">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div id="scan-results" class="output"></div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-title">Subdomain Finder</div>
+                    <div class="input-group">
+                        <label>Domain:</label>
+                        <input type="text" id="subdomain-target" placeholder="example.com" value="google.com">
+                    </div>
+                    <div class="input-group">
+                        <select id="wordlist">
+                            <option value="common">Common Subdomains</option>
+                            <option value="extensive">Extensive List</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="findSubdomains()">Enumerate Subdomains</button>
+                    <div id="subdomain-results" class="output"></div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-title">Directory Buster</div>
+                    <div class="input-group">
+                        <label>Target URL:</label>
+                        <input type="text" id="dirb-target" placeholder="http://example.com" value="http://testphp.vulnweb.com">
+                    </div>
+                    <button class="btn" onclick="runDirBuster()">Start Directory Scan</button>
+                    <div id="dirb-results" class="output"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="exploits" class="tab-content">
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-title">SQL Injection Tester</div>
+                    <div class="input-group">
+                        <label>Target URL:</label>
+                        <input type="text" id="sql-target" placeholder="http://example.com/page.php?id=1">
+                    </div>
+                    <div class="input-group">
+                        <label>Payload:</label>
+                        <select id="sql-payload">
+                            <option value="' OR 1=1 --">Classic Boolean</option>
+                            <option value="1' UNION SELECT database(),user(),version() --">Database Info</option>
+                            <option value="1'; DROP TABLE users; --">Dangerous (DEMO)</option>
+                            <option value="' AND (SELECT * FROM (SELECT SLEEP(5))a) --">Time-based</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="testSQLi()">Test Injection</button>
+                    <div id="sqli-results" class="output"></div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-title">XSS Payload Generator</div>
+                    <div class="input-group">
+                        <label>Payload Type:</label>
+                        <select id="xss-type">
+                            <option value="basic">Basic</option>
+                            <option value="advanced">Advanced</option>
+                            <option value="dom">DOM-based</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="generateXSS()">Generate Payload</button>
+                    <div id="xss-results" class="output"></div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-title">Command Injection</div>
+                    <div class="input-group">
+                        <label>Target Parameter:</label>
+                        <input type="text" id="cmd-target" placeholder="http://example.com/ping.php?ip=127.0.0.1">
+                    </div>
+                    <button class="btn" onclick="testCommandInjection()">Test RCE</button>
+                    <div id="cmd-results" class="output"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="payloads" class="tab-content">
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-title">Reverse Shell Generator</div>
+                    <div class="input-group">
+                        <label>Shell Type:</label>
+                        <select id="shell-type">
+                            <option value="bash">Bash (TCP)</option>
+                            <option value="nc">Netcat</option>
+                            <option value="python">Python</option>
+                            <option value="php">PHP</option>
+                            <option value="perl">Perl</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>LHOST:</label>
+                        <input type="text" id="lhost" placeholder="YOUR_IP" value="10.0.0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>LPORT:</label>
+                        <input type="text" id="lport" placeholder="4444" value="4444">
+                    </div>
+                    <button class="btn" onclick="generateShell()">Generate Payload</button>
+                    <div id="shell-output" class="output"></div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-title">MSF Venoms</div>
+                    <div class="input-group">
+                        <select id="msf-payload">
+                            <option value="windows/meterpreter/reverse_tcp">Windows Meterpreter</option>
+                            <option value="linux/x64/meterpreter/reverse_tcp">Linux Meterpreter</option>
+                            <option value="android/meterpreter/reverse_tcp">Android Meterpreter</option>
+                            <option value="php/meterpreter_reverse_tcp">PHP Meterpreter</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>LHOST:LPORT:</label>
+                        <input type="text" id="msf-lhostport" placeholder="10.0.0.1:4444">
+                    </div>
+                    <button class="btn" onclick="generateMSF()">Generate MSF Payload</button>
+                    <div id="msf-output" class="output"></div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-title">Webshell</div>
+                    <div class="input-group">
+                        <label>Language:</label>
+                        <select id="webshell-lang">
+                            <option value="php">PHP</option>
+                            <option value="asp">ASP</option>
+                            <option value="jsp">JSP</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="generateWebshell()">Create Webshell</button>
+                    <div id="webshell-output" class="output"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="terminal" class="tab-content">
+            <div class="terminal" id="terminal-output">Pentest Terminal v2.0
+Available tools: nmap, sqlmap, dirb, gobuster, nikto, msfvenom
+
+root@alhagie:~$ </div>
+            <div style="margin-top: 15px;">
+                <input type="text" id="terminal-input" placeholder="Enter command..." autocomplete="off">
+                <button class="btn" onclick="runTerminalCommand()">Execute</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="toolkit.js"></script>
+</body>
+</html>

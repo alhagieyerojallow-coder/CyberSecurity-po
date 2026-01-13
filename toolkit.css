@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #00ff00;
+    font-family: 'Roboto Mono', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: glitch 2s infinite;
+}
+
+.header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 3.5em;
+    font-weight: 900;
+    text-shadow: 0 0 20px #00ff00;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+.nav-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tab-btn {
+    background: linear-gradient(45deg, #001100, #003300);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    background: linear-gradient(45deg, #00ff00, #00cc00);
+    color: #000;
+    box-shadow: 0 0 20px #00ff00;
+    transform: scale(1.05);
+}
+
+.tab-content {
+    display: none;
+    background: rgba(0, 17, 0, 0.9);
+    border: 1px solid #00ff00;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.tool-card {
+    background: rgba(0, 20, 0, 0.8);
+    border: 1px solid #00aa00;
+    border-radius: 10px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+    transform: translateY(-5px);
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff00, transparent);
+    transition: left 0.5s;
+}
+
+.tool-card:hover::before {
+    left: 100%;
+}
+
+.tool-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #00ff00;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #00cc00;
+    font-weight: 500;
+}
+
+.input-group input, 
+.input-group textarea, 
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    background: #001100;
+    border: 1px solid #004400;
+    color: #00ff00;
+    border-radius: 5px;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus, 
+.input-group select:focus {
+    outline: none;
+    border-color: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.btn {
+    background: linear-gradient(45deg, #00aa00, #00ff00);
+    border: none;
+    color: #000;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%;
+}
+
+.btn:hover {
+    background: linear-gradient(45deg, #00ff00, #00cc00);
+    box-shadow: 0 0 20px #00ff00;
+    transform: scale(1.02);
+}
+
+.output {
+    background: #000;
+    border: 1px solid #004400;
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 15px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.output::before {
+    content: '$ ';
+    color: #00ff00;
+}
+
+.scan-progress {
+    width: 100%;
+    height: 8px;
+    background: #001100;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #00aa00);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.terminal {
+    background: #000;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    height: 400px;
+    padding: 20px;
+    overflow-y: auto;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9em;
+    position: relative;
+    white-space: pre-wrap;
+}
+
+#terminal-input {
+    width: 70%;
+    padding: 10px;
+    background: #001100;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    font-family: 'Roboto Mono', monospace;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .header h1 {
+        font-size: 2.5em;
+    }
+    
+    #terminal-input {
+        width: 60%;
+    }
+    
+    .btn[onclick="runTerminalCommand()"] {
+        width: 38%;
+        margin-left: 2%;
+    }
+}
